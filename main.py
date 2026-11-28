@@ -15,7 +15,8 @@ from vector_store import ChromaVectorStore
 
 
 def main() -> None:
-    source_url = "https://www.ceb.lk/demand-side-management/en"
+    
+    source_url = "https://www.ceb.lk/renewable-energy/en"
 
     # ---------------------------------------------------------
     # STEP 1: Prepare Documents and Metadata from Chunks
@@ -39,14 +40,14 @@ def main() -> None:
         {
             "source": source_url,
             "title": c["title"],
-            "category": "demand_side_management",
+            "category": "Renewable Energy",
             "language": "en"
         }
         for c in all_chunks
     ]
-
+    
     # Clean, readable unique IDs for each chunk (e.g. dsm_chunk_1 ... dsm_chunk_10)
-    doc_ids = [f"dsm_chunk_{i + 1}" for i in range(len(all_chunks))]
+    doc_ids = [f"RE_chunk_{i + 1}" for i in range(len(all_chunks))]
 
     print(f"Prepared {len(documents)} documents with metadata.")
 
@@ -68,12 +69,12 @@ def main() -> None:
     print("\n" + "=" * 65)
     print("STEP 3: Storing Chunks in Persistent ChromaDB...")
     print("=" * 65)
-
+    
     vector_store = ChromaVectorStore(
         persist_directory="./chroma_db",
         collection_name="ceb_knowledge_base"
     )
-
+    
     vector_store.add_documents(
         doc_ids=doc_ids,
         documents=documents,
@@ -82,16 +83,18 @@ def main() -> None:
     )
 
     print(f"Successfully stored all {len(all_chunks)} chunks!")
+    
     print(f"Total documents in ChromaDB collection: {vector_store.count()}")
 
     # ---------------------------------------------------------
     # STEP 4: Test Semantic Search against Stored Chunks
     # ---------------------------------------------------------
+    
     print("\n" + "=" * 65)
     print("STEP 4: Testing Semantic Search against Stored Chunks")
     print("=" * 65)
-
-    test_query = "What is demand side management"
+    
+    test_query = "I want to know about the renewable energy"
     print(f"User Query: '{test_query}'")
 
     # Embed the query using the same model for a fair comparison
@@ -115,7 +118,6 @@ def main() -> None:
     print("\n" + "=" * 65)
     print("SUCCESS: Pipeline completed! Data persisted in ./chroma_db")
     print("=" * 65)
-
-
+    
 if __name__ == "__main__":
     main()
