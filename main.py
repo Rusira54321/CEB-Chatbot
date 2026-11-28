@@ -16,8 +16,7 @@ from vector_store import ChromaVectorStore
 
 def main() -> None:
     
-    source_url = "https://www.ceb.lk/renewable-energy/en"
-
+    source_url = "https://www.ceb.lk/awareness/en"
     # ---------------------------------------------------------
     # STEP 1: Prepare Documents and Metadata from Chunks
     # ---------------------------------------------------------
@@ -40,14 +39,14 @@ def main() -> None:
         {
             "source": source_url,
             "title": c["title"],
-            "category": "Renewable Energy",
+            "category": "Awareness about electricity",
             "language": "en"
         }
         for c in all_chunks
     ]
     
     # Clean, readable unique IDs for each chunk (e.g. dsm_chunk_1 ... dsm_chunk_10)
-    doc_ids = [f"RE_chunk_{i + 1}" for i in range(len(all_chunks))]
+    doc_ids = [f"AW_chunk_{i + 1}" for i in range(len(all_chunks))]
 
     print(f"Prepared {len(documents)} documents with metadata.")
 
@@ -94,7 +93,7 @@ def main() -> None:
     print("STEP 4: Testing Semantic Search against Stored Chunks")
     print("=" * 65)
     
-    test_query = "I want to know about the renewable energy"
+    test_query = "Can you tell me how electricity works"
     print(f"User Query: '{test_query}'")
 
     # Embed the query using the same model for a fair comparison
