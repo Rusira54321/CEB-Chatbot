@@ -1,65 +1,141 @@
-{"id": "laxapana_new_laxapana", "text": "The New Laxapana Power Station is a hydroelectric power station in the Laxapana Complex of the Ceylon Electricity Board (CEB). It is located at Laxapana. The station has two hydro turbine generating units: Hydro Turbine Unit 1 has a unit capacity of 50 MW, and Hydro Turbine Unit 2 has a unit capacity of 50 MW. The total capacity reported for the power station is 100 MW. Both units have a commercial operation date of February/March 1974.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023,"page": 1}}
 
-{"id": "laxapana_old_laxapana", "text": "The Old Laxapana Power Station is a hydroelectric power station in the Laxapana Complex of the Ceylon Electricity Board (CEB), located at Laxapana. It has five hydro turbine generating units. Units 1, 2 and 3 each have a unit capacity of 9.6 MW and a commercial operation date of December 1950. Units 4 and 5 each have a unit capacity of 12.5 MW and a commercial operation date of December 1958. The total capacity reported for the station is 53.8 MW.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+"""
+CEB New Customer - Four RAG Chunks
+Source: https://www.ceb.lk/get-connection/en
 
-{"id": "laxapana_samanala", "text": "Samanala Power Station belongs to the Laxapana Complex of the Ceylon Electricity Board (CEB) and is located at Pitawala. It is a hydroelectric power station with two hydro turbine generating units. Hydro Turbine Unit 1 has a capacity of 37.5 MW and Hydro Turbine Unit 2 has a capacity of 37.5 MW. The total capacity is 75 MW. Both units have a commercial operation date of April 1969.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+Each chunk contains:
+- chunk_id
+- chunk_name
+- content
+"""
 
-{"id": "laxapana_wimalasurendra", "text": "Wimalasurendra Power Station belongs to the Laxapana Complex of the Ceylon Electricity Board (CEB) and is located at Norton Bridge. It has two hydro turbine generating units, each with a unit capacity of 25 MW. The total capacity is 50 MW. Both units have a commercial operation date of January 1965.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+APPLICABILITY = (
+    "This information is applicable if you fall under Domestic purpose "
+    "or Religious purpose with electricity supply demand less than 42kVA. "
+    "If your demand is more than 42kVA, please contact the Commercial "
+    "Engineer at the respective Provincial Deputy General Manager's Office."
+)
 
-{"id": "laxapana_canyon", "text": "Canyon Power Station is part of the Laxapana Complex of the Ceylon Electricity Board (CEB) and is located at Maskeliya. It has two hydro turbine generating units, each with a unit capacity of 30 MW, giving a total capacity of 60 MW. Hydro Turbine Unit 1 commenced commercial operation in March 1983, while Hydro Turbine Unit 2 commenced commercial operation in May 1988.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+chunks = [
 
-{"id": "laxapana_broadland", "text": "Broadland Power Station belongs to the Laxapana Complex of the Ceylon Electricity Board (CEB). It is located at Kalukohuthenna, Kithulgala. The station has two hydro turbine generating units, each with a unit capacity of 17.5 MW. Its reported total capacity is 35 MW. The document states that the station was under commissioning as at January 2023; it does not provide a commercial operation date.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+    {
+        "chunk_id": "CEB_GET_CONNECTION_001",
+        "chunk_name": "Pre-requisites to Get an Electricity Connection",
+        "Source": "https://www.ceb.lk/get-connection/en",
+        "content": f"""
+Pre-requisites to Get an Electricity Connection
 
-{"id": "mahaweli_kotmale", "text": "Kotmale Power Station is part of the Mahaweli Complex of the Ceylon Electricity Board (CEB), located at Kotmale, Gampola. It has three hydro turbine generating units, each with a unit capacity of 67 MW. The total capacity reported in the document is 201 MW. Hydro Turbine Unit 1 commenced commercial operation in April 1985, Unit 2 in February 1988, and Unit 3 in February 1989.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+Applicability: {APPLICABILITY}
 
-{"id": "mahaweli_ukuwela", "text": "Ukuwela Power Station belongs to the Mahaweli Complex of the Ceylon Electricity Board (CEB) and is located at Ukuwela, Matale. It has two hydro turbine generating units, each with a unit capacity of 20 MW, for a total capacity of 40 MW. Both units have a commercial operation date shown as July/August 1976.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+If the service lines are to be laid over a third-party land, written permission of that land owner should be obtained. A form is issued along with the service application for this purpose. If there is more than one such land, separate forms from each third-party land owner should be obtained. Extra forms for this purpose should be copied by the applicant. Each duly filled form for granting permission for laying the service line should be signed in front of the GS of the division and certified by the Divisional Secretariat.
 
-{"id": "mahaweli_randenigala", "text": "Randenigala Power Station is part of the Mahaweli Complex of the Ceylon Electricity Board (CEB) and is located at Randenigala. It has two hydro turbine generating units, each with a unit capacity of 61 MW. The total capacity is 122 MW. Both units have a commercial operation date of July 1986.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+The applicant should bear the responsibility of laying service wires over a third-party land. Producing illicit documents and/or incorrect information will cause the disconnection of the service and CEB will not be responsible for any loss occurring in such cases. Charges for any deviation of the service-line laying route should be borne by the applicant.
 
-{"id": "mahaweli_rantambe", "text": "Rantambe Power Station belongs to the Mahaweli Complex of the Ceylon Electricity Board (CEB) and is located at Rantembe. It has two hydro turbine generating units, each with a unit capacity of 25 MW, giving a total capacity of 50 MW. Both units have a commercial operation date of January 1990.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+The applicant has to clear the way leaves along the route where the service line is to be drawn. The cost for way-leave clearing is not included in the estimate. The applicant should finish the way-leave clearing before the CEB staff arrive to provide the service connection.
 
-{"id": "mahaweli_bowatenna", "text": "Bowatenna Power Station is part of the Mahaweli Complex of the Ceylon Electricity Board (CEB), located at Bowtenna. The station has one hydro turbine generating unit, Hydro Turbine Unit 1, with a unit capacity and total station capacity of 40 MW. Its commercial operation date is June 1981.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+Construction of the building should have been completed and the internal wiring/electrical installation should have been completed according to the wiring regulations (IEE 16). All plug points should connect to the earth properly through an earth pipe. The diameter and length of the earth pipe should be at least 2 inches and 6 feet respectively. A trip switch and a main switch should be installed properly.
 
-{"id": "mahaweli_upper_kotmale", "text": "Upper Kotmale Power Station belongs to the Mahaweli Complex of the Ceylon Electricity Board (CEB) and is located at Niyamgamdora. It has two hydro turbine generating units, each with a unit capacity of 75 MW, for a total capacity of 150 MW. Hydro Turbine Unit 1 commenced commercial operation in December 2012, and Unit 2 in February 2013.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+Special attention should be given to the place where the electricity meter is installed. It should be a place outside the building where the meter reader can access it easily. The meter should be installed so that it is protected from direct sunlight and rain for its durability.
 
-{"id": "mahaweli_nilambe", "text": "Nilambe Power Station is part of the Mahaweli Complex of the Ceylon Electricity Board (CEB) and is located at Nilambe. It has two hydro turbine generating units, each with a unit capacity of 1.6 MW. The total capacity is 3.2 MW. Both units have a commercial operation date of July 1988.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+Four pieces of wood should be attached to the wall where the meter is to be installed, as shown in Figure 1, at a height of 5 feet and 6 inches above ground level for installation of the electricity meter.
 
-{"id": "mahaweli_thambapawani", "text": "Thambapawani Power Station belongs to the Mahaweli Complex of the Ceylon Electricity Board (CEB) and is located at Mannar. The station consists of 30 wind turbine units. The unit capacity is reported as 3.45 MW and the total capacity is 103.5 MW. Its commercial operation date is May 2021.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+An L-iron should be installed directly above the place of the meter. The height from ground level to the top of the L-iron should be at least 2.8m. It should be 3.7m for a main road. The load wire should have an excess length of 1.5 feet at the place of the meter.
+"""
+    },
 
-{"id": "mahaweli_victoria", "text": "Victoria Power Station is part of the Mahaweli Complex of the Ceylon Electricity Board (CEB). The document gives its location as Hakuruthale, Adikarigama. It has three hydro turbine generating units, each with a unit capacity of 70 MW, giving a total capacity of 210 MW. Unit 1 commenced commercial operation in January 1985, Unit 2 in October 1984, and Unit 3 in February 1986.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+    {
+        "chunk_id": "CEB_GET_CONNECTION_002",
+        "chunk_name": "Required Documents to Get an Electricity Connection",
+        "Source": "https://www.ceb.lk/get-connection/en",
+        "content": f"""
+Required Documents to Get an Electricity Connection
 
-{"id": "samanala_samanalawewa", "text": "Samanalawewa Power Station belongs to the Samanala Complex of the Ceylon Electricity Board (CEB) and is located at Kalugala, Balangoda. It has two hydro turbine generating units, each with a unit capacity of 60 MW. The total capacity is 120 MW. Both units have a commercial operation date of October 1992.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+Applicability: {APPLICABILITY}
 
-{"id": "samanala_kukuleganga", "text": "Kukuleganga Power Station is part of the Samanala Complex of the Ceylon Electricity Board (CEB) and is located at Maskeliya. It has two hydro turbine generating units, each with a unit capacity of 37.5 MW, giving a total capacity of 75 MW. Both units have a commercial operation date of July 2003.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+The owner or the occupier of the building should submit the following documents along with the duly filled application when applying for a new service connection.
 
-{"id": "samanala_inginiyagala", "text": "Inginiyagala Power Station belongs to the Samanala Complex of the Ceylon Electricity Board (CEB). The location field is blank in the source document. It has four hydro turbine generating units: Units 1 and 2 each have a unit capacity of 3.15 MW, while Units 3 and 4 each have a unit capacity of 2.45 MW. The total capacity is 11.2 MW. All four units have a commercial operation date of June 1963.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+Identification Document:
 
-{"id": "samanala_udawalawa", "text": "Udawalawa Power Station is part of the Samanala Complex of the Ceylon Electricity Board (CEB) and is located at Udawalawa. The document lists Hydro Turbine Unit 2 and Hydro Turbine Unit 3, each with a unit capacity of 2 MW. The reported total capacity is 4 MW. Both listed units have a commercial operation date of April 1969.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 1}}
+A photocopy of the National Identity Card, Passport, or any other valid identification document.
 
-{"id": "thermal_kelanitissa_cc", "text": "Kelanitissa Combined Cycle Power Station belongs to the Thermal Complex of the Ceylon Electricity Board (CEB) and is located at Kolonnawa, Wellampitiya. The table describes its generating type as a gas turbine and steam turbine combined-cycle unit. Combined Cycle Unit 1 has a unit capacity of 165 MW, and the total capacity reported for the station is 165 MW. Its commercial operation date is August 2002.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 2}}
+Neighbouring Electricity Bill:
 
-{"id": "thermal_kelanitissa", "text": "Kelanitissa Power Station is part of the Thermal Complex of the Ceylon Electricity Board (CEB), located at Kolonnawa, Wellampitiya. The station has five gas turbine generating units listed in the document: Unit 1 has a capacity of 17 MW and commenced commercial operation in November 1980; Unit 2 has a capacity of 17 MW and commenced operation in March 1981; Unit 4 has a capacity of 17 MW and commenced operation in April 1981; Unit 5 has a capacity of 17 MW and commenced operation in April 1982; and Unit 7 has a capacity of 115 MW and commenced operation in August 1997. The total capacity reported for the station is 183 MW.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 2}}
+A copy of an electricity bill of a neighbouring place to the building for which electricity supply is applied should be attached to the application, if possible, in order to avoid unnecessary delays in issuing the electricity bill.
 
-{"id": "thermal_sapugaskanda_a", "text": "Sapugaskanda A Power Station belongs to the Thermal Complex of the Ceylon Electricity Board (CEB) and is located at Sapugaskanda. It has four diesel engine generating units. Units 1, 2 and 3 each have a unit capacity of 18 MW, while Unit 4 has a unit capacity of 16 MW. The total capacity is 70 MW. Units 1 and 2 commenced commercial operation in May 1984, Unit 3 in September 1984, and Unit 4 in October 1984.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 2}}
+Documents to Verify Ownership or Occupancy:
 
-{"id": "thermal_sapugaskanda_b", "text": "Sapugaskanda B Power Station is part of the Thermal Complex of the Ceylon Electricity Board (CEB) and is located at Sapugaskanda. It has eight diesel engine generating units, numbered 5 through 12. Each unit has a capacity of 9 MW, and the total station capacity is 72 MW. Units 5, 6, 7 and 8 have a commercial operation date of September 1997. Units 9, 10, 11 and 12 have a commercial operation date of October 1999.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 2}}
+To verify the ownership or occupancy of the applicant, presenting any one of the following documents is sufficient:
 
-{"id": "thermal_barge", "text": "Barge Mounted Power Station belongs to the Thermal Complex of the Ceylon Electricity Board (CEB) and is located at Port, Kotahena. It has four diesel engine generating units, each with a unit capacity of 15 MW, giving a total capacity of 60 MW. Unit 1 has a commercial operation date of July 2000. The table includes a note that the station was acquired by CEB in December 2015; no separate commercial operation dates are provided for Units 2, 3 and 4.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 2}}
+1. Deed of the relevant premises.
+2. Tax deed of the relevant premises.
+3. Permit if authorized by a government institution.
+4. Other legal title assigned.
+5. Assessment payment receipt.
+6. A bill issued from another utility provider to the relevant premises (Telephone, Water bills, etc.).
+7. Bank statement stating the address of the premises.
+8. Certificate issued by the Grama Niladhari and attested by GS based on legal ownership, occupancy, or electoral register.
+9. Any document to prove ownership or occupancy.
+10. National Identity Card mentioning the address of the premises where the electricity supply is applied.
+11. Certificate of Conformity (CoC) issued from a Local Government institute.
+"""
+    },
 
-{"id": "thermal_emergency", "text": "The 1x50 Emergency Power Plants are listed under the Thermal Complex of the Ceylon Electricity Board (CEB). The table lists diesel engine units at three locations: 20 diesel engine units at Kolonnawa, 20 diesel engine units at Mathugama, and 10 diesel engine units at Thulhiriya. The unit capacity is shown as 1 MW and the total capacity for the emergency power plants is 50 MW. The commercial operation period is shown as January to April 2019.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 2}}
+    {
+        "chunk_id": "CEB_GET_CONNECTION_003",
+        "chunk_name": "Electricity Connection Application Process, Fees and Cost",
+        "Source": "https://www.ceb.lk/get-connection/en",
+        "content": f"""
+Electricity Connection Application Process, Fees and Cost
 
-{"id": "thermal_uthurujanani", "text": "Uthurujanani Power Station belongs to the Thermal Complex of the Ceylon Electricity Board (CEB) and is located at Chunnakum. It has three diesel engine generating units, each with a unit capacity of 8 MW. The total capacity is 24 MW. The table gives February 2013 as the commercial operation date.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 2}}
+Applicability: {APPLICABILITY}
 
-{"id": "lakvijaya", "text": "Lakvijaya Power Plant is listed as its own complex in the Ceylon Electricity Board (CEB) Generation Network document. It is located at Puttlam and uses coal-fired generation. It has three coal plant generating units, each with a unit capacity of 300 MW, giving a total capacity of 900 MW. Unit 1 commenced commercial operation in July 2011, Unit 2 in May 2014, and Unit 3 in October 2014.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 2}}
+How to Apply:
 
-{"id": "island_analaitheivu", "text": "Analaitheivu is listed under the Islanded Power Stations of the Ceylon Electricity Board (CEB) and is located on Analaitheivu Island. It has three diesel engine generating units: Units 1 and 2 each have a unit capacity of 100 kVA, and Unit 3 has a unit capacity of 250 kVA. The total capacity is 450 kVA. The commercial operation date shown is February 2009.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 2}}
+Hand over the duly filled application form along with the supporting documents to the closest Consumer Service Centre (CSC) or submit the application online. The application form issued by the CEB should be filled and signed by the applicant himself/herself.
 
-{"id": "island_eluvaitheivu", "text": "Eluvaitheivu is an islanded power station listed by the Ceylon Electricity Board (CEB), located on Eluvaitheivu Island. Its listed generation and storage assets include two diesel engine units, with capacities of 30 kVA for Unit 1 and 100 kVA for Unit 2; the reported total diesel capacity is 130 kVA. The table also lists wind turbine units with a capacity of 21 kW and total capacity of 21 kW, a solar plant with a capacity of 46.26 kW and total capacity of 46.26 kW, and battery storage with a capacity of 134.8 kWh and total capacity of 134.8 kWh. February 2009 is the commercial operation date shown in the table. The document does not separately state dates for each renewable-energy or storage asset.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 2}}
+Application Fee and Submission Time:
 
-{"id": "island_delft", "text": "Delft is listed under the Islanded Power Stations of the Ceylon Electricity Board (CEB) and is located on Delft Island. It has three diesel engine generating units: Units 1 and 2 each have a unit capacity of 250 kVA, and Unit 3 has a unit capacity of 330 kVA. The total capacity is 830 kVA. The commercial operation date is September 2001.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 2}}
+The application is issued free of charge.
 
-{"id": "island_nagadeepa", "text": "Nagadeepa/Nainatheivu is listed under the Islanded Power Stations of the Ceylon Electricity Board (CEB), with the location given as Nainatheivu Island. The table lists two diesel engine generating units: Unit 1 has a unit capacity of 250 kVA and Unit 2 has a unit capacity of 380 kVA. The total capacity is reported as 880 kVA in the source document. The commercial operation date is June 2001.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": 2}}
+Application submission time is on weekdays from 09:00 to 15:00 hrs.
 
-{"id": "ceb_generation_network_all_complexes", "text": "The Ceylon Electricity Board (CEB) Generation Network document, dated January 2023, organizes its generation facilities under six top-level groups: Laxapana Complex, Mahaweli Complex, Samanala Complex, Thermal Complex, Lakvijaya Power Plant, and Islanded Power Stations. These are the six group labels used by the source document.", "metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": [1, 2]}}
+Cost for Obtaining Service:
 
-{"id": "ceb_all_complexes_and_power_plants_overview", "text": "The CEB Generation Network document as at January 2023 groups its generation facilities under the following complexes and top-level groups, and lists the associated power plants. The Laxapana Complex contains New Laxapana Power Station, Old Laxapana Power Station, Samanala Power Station, Wimalasurendra Power Station, Canyon Power Station and Broadland Power Station. The Mahaweli Complex contains Kotmale Power Station, Ukuwela Power Station, Randenigala Power Station, Rantambe Power Station, Bowatenna Power Station, Upper Kotmale Power Station, Nilambe Power Station, Thambapawani Power Station and Victoria Power Station. The Samanala Complex contains Samanalawewa Power Station, Kukuleganga Power Station, Inginiyagala Power Station and Udawalawa Power Station. The Thermal Complex lists Kelanitissa Combined Cycle Power Station, Kelanitissa Power Station, Sapugaskanda A Power Station, Sapugaskanda B Power Station, Barge Mounted Power Station, 1x50 Emergency Power Plants and Uthurujanani Power Station. The Lakvijaya Power Plant is listed as its own top-level group and is located at Puttlam. The Islanded Power Stations group contains Analaitheivu, Eluvaitheivu, Delft and Nagadeepa/Nainatheivu.","metadata": {"source_document": "CEB Generation Network as at January 2023", "document_year": 2023, "page": [1, 2]}}
+Once the application is filled and submitted, an estimate will be prepared. After the estimate is prepared and approved, the CSC will issue a voucher for payments.
+
+Payments can be made at People's Bank or POS counters of CEB. Any payments, including bill payments, can be made easily at the counters opened at the respective Area Engineer's Office.
+
+The applicant is required to sign an Agreement with CEB.
+
+Time to Provide Service:
+
+Around two weeks.
+"""
+    },
+
+    {
+        "chunk_id": "CEB_GET_CONNECTION_004",
+        "chunk_name": "Other Things to Note",
+        "Source": "https://www.ceb.lk/get-connection/en",
+        "content": f"""
+Other Things to Note When Obtaining an Electricity Connection
+
+Applicability: {APPLICABILITY}
+
+The relevant Area Engineer of CEB or his representative will carry out necessary tests, and the service connection is provided only after approval is granted for the electrical installation. If the electrical installation is not done according to the required manner, the CEB staff or the contractor may not provide the service connection. In such a case, you should inform CEB again after proper completion of the installation.
+
+The applicant will have to bear the additional costs of revisits as per approved charges and rates. If any risk is identified, approval for the service connection is not granted. Service connection is not provided if the building has been constructed using any inflammable material. Therefore, the service connection is not provided if the roof of the building is finished with cadjan (coconut leaves) or similar material.
+
+Please inform any problem related to providing the electricity service connection by CEB staff or the contractor to the Electrical Superintendent or to the Area Engineer as soon as possible. You can meet the Electrical Superintendent or the Area Engineer on Monday mornings and Wednesday mornings for any inquiry.
+
+If you do not receive the electricity bill within three months after obtaining the service connection, please inform the Area Office in writing or be present with documents provided by CEB when providing the service connection.
+
+If you apply for a three-phase supply for an industry, the possibility of providing a service connection is examined. You should purchase any equipment only after informing the possibility of providing the service connection.
+
+Customers who are planning to install rooftop solar panels (RTSPV) are kindly requested to obtain the clearance using the app on this website before the installation of solar panels.
+"""
+    }
+
+]
+
+
