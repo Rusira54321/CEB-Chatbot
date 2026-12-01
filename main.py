@@ -9,7 +9,7 @@ Complete Pipeline Runner
 
 import re
 
-from chunks import chunks
+from chunks import CHUNKS as chunks
 from Embedding import EmbeddingService
 from vector_store import ChromaVectorStore
 
@@ -33,15 +33,15 @@ def main() -> None:
     metadatas = [
         {
             "source": chunk["Source"],
-            "title": chunk["chunk_name"],
-            "category": "Get Electricity Connection",
+            "title": chunk["title"],
+            "category": "Payment Instructions to the new customer",
             "language": "en",
         }
         for chunk in chunks
     ]
 
     # Use each chunk's unique chunk_id as its ChromaDB document ID
-    doc_ids = [chunk["chunk_id"] for chunk in chunks]
+    doc_ids = [chunk["id"] for chunk in chunks]
 
     print(f"Prepared {len(documents)} documents with metadata.")
     for i, (doc_id, meta) in enumerate(zip(doc_ids, metadatas), start=1):
@@ -53,7 +53,6 @@ def main() -> None:
     print("\n" + "=" * 65)
     print("STEP 2: Generating Embeddings with BAAI/bge-m3...")
     print("=" * 65)
-
 
     embedding_service = EmbeddingService()
     embeddings = embedding_service.encode(text=documents)
@@ -88,26 +87,14 @@ def main() -> None:
     print("STEP 4: Testing Semantic Search against Stored Chunks")
     print("=" * 65)
 
-    test_query = "What documents are required to get a new electricity connection?"
+    test_query = "How to pay the Electiricity Bill by cash?"
     print(f"User Query: '{test_query}'")
 
     query_vector = embedding_service.encode(text=test_query)
     results = vector_store.query(query_embedding=query_vector, n_results=3)
 
-    print("\n--- Top Matching Chunks ---")
-    for rank, (doc_id, meta, doc) in enumerate(
-        zip(results["ids"][0], results["metadatas"][0], results["documents"][0]),
-        start=1,
-    ):
-        print(f"\n[Rank {rank}]")
-        print(f"  ID     : {doc_id}")
-        print(f"  Title  : {meta.get('title', 'N/A')}")
-        print(f"  Source : {meta.get('source', 'N/A')}")
-        print(f"  Content: {doc[:200]}...")
-
-    print("\n" + "=" * 65)
-    print("SUCCESS: Pipeline completed! Data persisted in ./chroma_db")
-    print("=" * 65)
-
+    print(results)
+    
+    
 if __name__ == "__main__":
     main()
