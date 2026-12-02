@@ -19,6 +19,7 @@ def main() -> None:
     # ---------------------------------------------------------
     # STEP 1: Load & Prepare Chunks from chunks.py
     # ---------------------------------------------------------
+    
     print("=" * 65)
     print(f"STEP 1: Preparing {len(chunks)} Chunks for Ingestion")
     print("=" * 65)
@@ -86,10 +87,14 @@ def main() -> None:
     print("\n" + "=" * 65)
     print("STEP 4: Testing Semantic Search against Stored Chunks")
     print("=" * 65)
-
-    test_query = "How to pay the Electiricity Bill by cash?"
+    
+    test_query = "Can you tell me about the history of electricity in sri lanka?"
     print(f"User Query: '{test_query}'")
-
+    vector_store = ChromaVectorStore(
+            persist_directory="./chroma_db",
+            collection_name="ceb_knowledge_base",
+        )
+    embedding_service = EmbeddingService()
     query_vector = embedding_service.encode(text=test_query)
     results = vector_store.query(query_embedding=query_vector, n_results=3)
 
